@@ -1,0 +1,5 @@
+{
+  "name": "SunoMax",
+  "description": "A web application to generate structured prompts for the Suno music generation AI. It allows users to input ideas and receive formatted prompts, manage a history of creations, and generate follow-up songs in a similar style.",
+  "requestFramePermissions": []
+}

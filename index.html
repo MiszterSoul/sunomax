@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SunoForge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-brand: #a78bfa;
+        --color-brand-dark: #8b5cf6;
+        --color-fg-default: #f4f4f5;
+        --color-fg-muted: #a1a1aa;
+        --color-fg-subtle: #71717a;
+        --color-bg-default: #09090b; /* zinc-950 */
+        --color-bg-surface: #18181b; /* zinc-900 */
+        --color-bg-muted: #27272a; /* zinc-800 */
+        --blob-color-1: rgba(139, 92, 246, 0.15);
+        --blob-color-2: rgba(167, 139, 250, 0.1);
+      }
+      .theme-producer {
+        --color-brand: #a78bfa; /* violet-400 */
+        --color-brand-dark: #8b5cf6; /* violet-500 */
+        --color-bg-default: #050505;
+        --color-bg-surface: #0a0a0a;
+        --color-bg-muted: #171717;
+        --blob-color-1: rgba(139, 92, 246, 0.2);
+        --blob-color-2: rgba(76, 29, 149, 0.2);
+      }
+      .theme-maverick {
+        --color-brand: #f472b6; /* pink-400 */
+        --color-brand-dark: #db2777; /* pink-600 */
+        --color-bg-default: #0f050a;
+        --color-bg-surface: #1a0b14;
+        --color-bg-muted: #2e1020;
+        --blob-color-1: rgba(236, 72, 153, 0.15);
+        --blob-color-2: rgba(131, 24, 67, 0.2);
+      }
+      .theme-replicator {
+        --color-brand: #22d3ee; /* cyan-400 */
+        --color-brand-dark: #0891b2; /* cyan-600 */
+        --color-bg-default: #02080c;
+        --color-bg-surface: #06121a;
+        --color-bg-muted: #0e2a3b;
+        --blob-color-1: rgba(6, 182, 212, 0.15);
+        --blob-color-2: rgba(21, 94, 117, 0.2);
+      }
+      .theme-instrumental {
+        --color-brand: #2dd4bf; /* teal-400 */
+        --color-brand-dark: #0d9488; /* teal-600 */
+        --color-bg-default: #010c0b;
+        --color-bg-surface: #041413;
+        --color-bg-muted: #092b29;
+        --blob-color-1: rgba(20, 184, 166, 0.15);
+        --blob-color-2: rgba(17, 94, 89, 0.2);
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-bg-default);
+        color: var(--color-fg-default);
+        transition: background-color 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-x: hidden;
+      }
+      
+      /* Ambient Noise Texture */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 50;
+        opacity: 0.6;
+        mix-blend-mode: overlay;
+      }
+      
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-bg-muted);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-fg-subtle);
+      }
+
+      .glass-panel {
+        background: rgba(var(--color-bg-surface), 0.6);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      /* Spotlight Card Specific */
+      .spotlight-card {
+        --mouse-x: 0px;
+        --mouse-y: 0px;
+      }
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Space Grotesk', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+            colors: {
+              brand: {
+                DEFAULT: 'var(--color-brand)',
+                dark: 'var(--color-brand-dark)',
+              },
+              fg: {
+                DEFAULT: 'var(--color-fg-default)',
+                muted: 'var(--color-fg-muted)',
+                subtle: 'var(--color-fg-subtle)',
+              },
+              bg: {
+                DEFAULT: 'var(--color-bg-default)',
+                surface: 'var(--color-bg-surface)',
+                muted: 'var(--color-bg-muted)',
+              }
+            },
+            backgroundImage: {
+                'grid-white': "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='white'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e\")",
+            },
+            keyframes: {
+              'drift': {
+                '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              },
+              'drift-reverse': {
+                '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                '33%': { transform: 'translate(-30px, 40px) scale(1.05)' },
+                '66%': { transform: 'translate(20px, -30px) scale(0.95)' },
+              },
+              'fade-in-up': {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              'fade-in': {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              'wave-height': {
+                '0%, 100%': { height: '15%' },
+                '50%': { height: '75%' },
+              },
+              'scanline': {
+                '0%': { transform: 'translateY(-100%)' },
+                '100%': { transform: 'translateY(100%)' },
+              },
+              'shimmer': {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' },
+              },
+              'enter-boom': {
+                '0%': { opacity: '0', transform: 'scale(0.98) translateY(10px)' },
+                '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+              }
+            },
+            animation: {
+              'drift': 'drift 20s ease-in-out infinite',
+              'drift-reverse': 'drift-reverse 25s ease-in-out infinite',
+              'fade-in-up': 'fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+              'fade-in': 'fade-in 0.4s ease-out forwards',
+              'wave-height': 'wave-height 1s ease-in-out infinite',
+              'scanline': 'scanline 3s linear infinite',
+              'shimmer': 'shimmer 2s infinite',
+              'enter-boom': 'enter-boom 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0"
+  }
+}
+</script>
+</head>
+  <body class="h-full bg-bg-DEFAULT text-fg-DEFAULT antialiased selection:bg-brand selection:text-white">
+    <div id="root" class="h-full"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
